@@ -1,0 +1,19 @@
+# LAN network
+
+A three-tier hierarchical Local Area Network (LAN) architecture designed and simulated in **Cisco Packet Tracer** (`LAN Network.pkt`) for a multi-department hospital and campus environment.
+
+## Overview
+This project demonstrates scalable enterprise network design by separating traffic across **Core**, **Distribution**, and **Access** layers with dual-homed redundant uplinks, centralized Layer 3 inter-VLAN routing, automated IP allocation, and Layer 2 loop prevention.
+
+### Key Features
+* **Three-Tier Hierarchical Design:**
+  * **Core Layer (`NW-CORE-SW`):** Cisco IE-9320 multilayer switch handling inter-VLAN routing across 11 Switched Virtual Interfaces (SVIs), centralized DHCP services, and Rapid PVST+ Root Bridge duties (priority `24576`).
+  * **Distribution Layer (`DS-1`, `DS-2`, `DS-3`):** Three Cisco Catalyst 3650-24PS multilayer switches aggregating pruned 802.1Q trunk links (`VLANs 2–43`) for high availability.
+  * **Access Layer:** Six Cisco Catalyst 2960-24TT switches (`GRND-FLR-2`, `1ST-FLR-3`, `2ND-FLR-24P-3`, `ADMIN-1`, `VIGILANCE`, `HOSPITAL MAIN`) providing segmented departmental connectivity.
+* **Network Segmentation (11 VLANs):** Dedicated subnets for Hospital Wards (`VLAN 9`), Floor Zones (`VLANs 2 & 3`), Admin/HR (`VLAN 4`), Vigilance/Security (`VLAN 7`), Dual Wi-Fi Networks (`VLANs 10 & 30`), CCTV (`VLAN 43`), Servers (`VLAN 20`), WLC Management (`VLAN 15`), and Out-of-Band Switch Management (`VLAN 5`).
+* **Automated Addressing:** 8 configured DHCP pools with `.1` gateway exclusions and DNS (`8.8.8.8`).
+* **Switching & Edge Security:** Rapid PVST+ convergence, pruned 802.1Q trunks, PortFast, BPDU Guard on edge ports, and local VTY login authentication.
+
+## Repository Contents
+* `LAN Network.pkt` — Cisco Packet Tracer simulation file.
+* `LAN_network.docx` — Complete project overview, topology diagram, VLAN/IP tables, and extracted Cisco IOS CLI configurations.
